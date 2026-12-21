@@ -8,7 +8,7 @@
 | **Durée réelle**       | 1h57mn                                                                                    |
 | **Dépôt public**       | [https://github.com/Tnyaina/m1-pret-materiel](https://github.com/Tnyaina/m1-pret-materiel) |
 | **Chemin de ce journal** | `journal/seance-01/journal-seance-01.md`                                                |
-| **Dernier commit**       |                                                                                           |
+| **Dernier commit**       | vrai finalisation séance 1                                                               |
 
 ---
 
