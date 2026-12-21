@@ -51,7 +51,7 @@ Une ligne par étape, remplie pendant le travail.
 
 **Partie 4 : à quelle largeur la navigation se replie-t-elle ? Quelle classe commande ce seuil ?**
 
-> Réponse :
+> Réponse : il se repli apartir de 768px pour navbar expand-md / navbar-expand-taille commande ce seuil
 
 ---
 
