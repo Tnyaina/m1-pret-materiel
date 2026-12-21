@@ -89,3 +89,12 @@ footer {
     --bs-btn-hover-bg: #1b245e;
     --bs-btn-hover-border-color: #1b245e;
 }
+
+.btn-outline-primary {
+    --bs-btn-color: var(--bs-primary);
+    --bs-btn-border-color: var(--bs-primary);
+}
+
+.text-bg-success {
+    background-color: var(--bs-success) !important;
+}

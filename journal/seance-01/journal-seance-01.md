@@ -37,7 +37,7 @@ Une ligne par étape, remplie pendant le travail.
 | 19:37  | 3      | Finir le cdc et utiliser bootstrap                          | les differentes utilisation des class bootstrap | recherche sur dans le doc officiel et chatgpt |
 | 20:01  | 4      | Capture d'ecran, test responsive                            |                                                 |                                               |
 | 20:13  | 5      | Construction du maquette de detail.html                     | bordures autour des informations du produit     | utilisation de la class border                |
-| 21:23  | 6      |                                                             |                                                 |                                               |
+| 21:23  | 6      | Creation du style perso pour les boutons primaires          |                                                 |                                               |
 
 ### Questions posées par le TP
 
@@ -79,7 +79,7 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ## 5. Défi de niveau 3 (si réalisé)
 
-- **Défi choisi** (A, B, C ou D) :
+- **Défi choisi** (A, B, C ou D) : B
 - **Démarche suivie** :
 - **Résultat** (captures dans `journal/seance-01/captures/`) :
 - **Limites constatées** :
