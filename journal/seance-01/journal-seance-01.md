@@ -1,14 +1,14 @@
 # Journal de la séance 1 : HTML, CSS et Bootstrap
 
-|                                |                                                                                            |
-| ------------------------------ | ------------------------------------------------------------------------------------------ |
-| **Numéro ETU**          | ETU003080                                                                                  |
-| **Nom et prénom**       | ANDRIAMALALA Rivo Ny Aina Tojonirina                                                       |
-| **Date**                 | 21/12/2026                                                                                 |
-| **Durée réelle**       |                                                                                            |
-| **Dépôt public**       | [https://github.com/Tnyaina/m1-pret-materiel](https://github.com/Tnyaina/m1-pret-materiel)  |
-| **Chemin de ce journal** | `journal/seance-01/journal-seance-01.md`                                                 |
-| **Dernier commit**       |                                                                                            |
+|                                |                                                                                           |
+| ------------------------------ | ----------------------------------------------------------------------------------------- |
+| **Numéro ETU**          | ETU003080                                                                                 |
+| **Nom et prénom**       | ANDRIAMALALA Rivo Ny Aina Tojonirina                                                      |
+| **Date**                 | 21/12/2026                                                                                |
+| **Durée réelle**       | 1h57mn                                                                                    |
+| **Dépôt public**       | [https://github.com/Tnyaina/m1-pret-materiel](https://github.com/Tnyaina/m1-pret-materiel) |
+| **Chemin de ce journal** | `journal/seance-01/journal-seance-01.md`                                                |
+| **Dernier commit**       |                                                                                           |
 
 ---
 
@@ -16,13 +16,13 @@
 
 Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (je pourrais l'enseigner).
 
-| Compétence                          | 1  | 2   | 3  | 4  |
-| ------------------------------------ | -- | --- | -- | -- |
-| Structure d'une page HTML            | ☐ | ☐  | ☒ | ☐ |
-| Formulaire HTML                      | ☐ | ☐  | ☐ | ☒ |
-| CSS (sélecteurs, boîte, priorité) | ☐ | ☒  | ☐ | ☐ |
-| Grille Bootstrap                     | ☐ | ☒  | ☐ | ☐ |
-| Tests responsive                     | ☐ | ☒  | ☐ | ☐ |
+| Compétence                          | 1  | 2  | 3  | 4  |
+| ------------------------------------ | -- | -- | -- | -- |
+| Structure d'une page HTML            | ☐ | ☐ | ☒ | ☐ |
+| Formulaire HTML                      | ☐ | ☐ | ☐ | ☒ |
+| CSS (sélecteurs, boîte, priorité) | ☐ | ☒ | ☐ | ☐ |
+| Grille Bootstrap                     | ☐ | ☒ | ☐ | ☐ |
+| Tests responsive                     | ☐ | ☒ | ☐ | ☐ |
 
 ---
 
@@ -37,7 +37,7 @@ Une ligne par étape, remplie pendant le travail.
 | 19:37  | 3      | Finir le cdc et utiliser bootstrap                          | les differentes utilisation des class bootstrap | recherche sur dans le doc officiel et chatgpt |
 | 20:01  | 4      | Capture d'ecran, test responsive                            |                                                 |                                               |
 | 20:13  | 5      | Construction du maquette de detail.html                     | bordures autour des informations du produit     | utilisation de la class border                |
-|        | 6      |                                                             |                                                 |                                               |
+| 21:23  | 6      |                                                             |                                                 |                                               |
 
 ### Questions posées par le TP
 
@@ -68,20 +68,6 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 - **Réponse rejetée ou modifiée**, avec la raison : Aucune
 - **Vérification effectuée** (documentation, test dans le navigateur, validateur) : Consultation de la documentation officielle Bootstrap 5.3
 - **Apprentissage** (une phrase, avec vos mots) : bootstrap ne remplace pas le css, il permet de gagner du temps
-
-### Échange n° 2
-
-- **Partie / niveau** :
-- **Essai seul avant le prompt** :
-- **Prompt envoyé** :
-- **Réponse retenue** :
-- **Réponse rejetée ou modifiée** :
-- **Vérification effectuée** :
-- **Apprentissage** :
-
-*(Dupliquez le bloc autant de fois que nécessaire.)*
-
----
 
 ## 4. Erreurs et corrections
 

@@ -77,3 +77,15 @@ footer {
     padding: 15px;
     color: #666;
 } */
+
+:root {
+    --bs-primary: #222E76;
+    --bs-success: #76B729;
+}
+
+.btn-primary {
+    --bs-btn-bg: var(--bs-primary);
+    --bs-btn-border-color: var(--bs-primary);
+    --bs-btn-hover-bg: #1b245e;
+    --bs-btn-hover-border-color: #1b245e;
+}
