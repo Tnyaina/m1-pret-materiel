@@ -36,7 +36,7 @@ Une ligne par étape, remplie pendant le travail.
 | 19: 16 | 2      | Compléter les attributs manquant de formulaire.html        |                                                 |                                               |
 | 19:37  | 3      | Finir le cdc et utiliser bootstrap                          | les differentes utilisation des class bootstrap | recherche sur dans le doc officiel et chatgpt |
 | 20:01  | 4      | Capture d'ecran, test responsive                            |                                                 |                                               |
-| 20:13  | 5      |                                                             |                                                 |                                               |
+| 20:13  | 5      | Construction du maquette de detail.html                     | bordures autour des informations du produit     | utilisation de la class border                |
 |        | 6      |                                                             |                                                 |                                               |
 
 ### Questions posées par le TP
