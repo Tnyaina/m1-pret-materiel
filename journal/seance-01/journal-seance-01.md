@@ -1,14 +1,14 @@
 # Journal de la séance 1 : HTML, CSS et Bootstrap
 
-| | |
-|---|---|
-| **Numéro ETU** | |
-| **Nom et prénom** | |
-| **Date** | |
-| **Durée réelle** | |
-| **Dépôt public** | |
-| **Chemin de ce journal** | `journal/seance-01/journal-seance-01.md` |
-| **Dernier commit** | |
+|                                |                                                                                            |
+| ------------------------------ | ------------------------------------------------------------------------------------------ |
+| **Numéro ETU**          | ETU003080                                                                                  |
+| **Nom et prénom**       | ANDRIAMALALA Rivo Ny Aina Tojonirina                                                       |
+| **Date**                 | 21/12/2026                                                                                 |
+| **Durée réelle**       |                                                                                            |
+| **Dépôt public**       | [https://github.com/Tnyaina/m1-pret-materiel](https://github.com/Tnyaina/m1-pret-materiel)  |
+| **Chemin de ce journal** | `journal/seance-01/journal-seance-01.md`                                                 |
+| **Dernier commit**       |                                                                                            |
 
 ---
 
@@ -16,13 +16,13 @@
 
 Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (je pourrais l'enseigner).
 
-| Compétence | 1 | 2 | 3 | 4 |
-|---|---|---|---|---|
-| Structure d'une page HTML | ☐ | ☐ | ☐ | ☐ |
-| Formulaire HTML | ☐ | ☐ | ☐ | ☐ |
-| CSS (sélecteurs, boîte, priorité) | ☐ | ☐ | ☐ | ☐ |
-| Grille Bootstrap | ☐ | ☐ | ☐ | ☐ |
-| Tests responsive | ☐ | ☐ | ☐ | ☐ |
+| Compétence                          | 1  | 2   | 3  | 4  |
+| ------------------------------------ | -- | --- | -- | -- |
+| Structure d'une page HTML            | ☐ | ☐  | ☒ | ☐ |
+| Formulaire HTML                      | ☐ | ☐  | ☐ | ☒ |
+| CSS (sélecteurs, boîte, priorité) | ☐ | ☒  | ☐ | ☐ |
+| Grille Bootstrap                     | ☐ | ☒  | ☐ | ☐ |
+| Tests responsive                     | ☐ | ☒  | ☐ | ☐ |
 
 ---
 
@@ -30,24 +30,24 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 Une ligne par étape, remplie pendant le travail.
 
-| Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
-|---|---|---|---|---|
-| | 1 | | | |
-| | 2 | | | |
-| | 3 | | | |
-| | 4 | | | |
-| | 5 | | | |
-| | 6 | | | |
+| Heure  | Partie | Actions réalisées                                         | Difficulté rencontrée                         | Solution trouvée                             |
+| ------ | ------ | ----------------------------------------------------------- | ----------------------------------------------- | --------------------------------------------- |
+| 19:04  | 1      | Squelette liste.html et complétion des champs à completer |                                                 |                                               |
+| 19: 16 | 2      | Compléter les attributs manquant de formulaire.html        |                                                 |                                               |
+| 19:37  | 3      | Finir le cdc et utiliser bootstrap                          | les differentes utilisation des class bootstrap | recherche sur dans le doc officiel et chatgpt |
+|        | 4      |                                                             |                                                 |                                               |
+|        | 5      |                                                             |                                                 |                                               |
+|        | 6      |                                                             |                                                 |                                               |
 
 ### Questions posées par le TP
 
 **Partie 1 : à quoi sert `meta viewport` ? Pourquoi séparer `thead` et `tbody` ?**
 
-> Réponse :
+> Réponse : sert à adapter l'affichage selon la taille de l'appareil utiliser / pour pouvoir distinguer plus facilement l’en-tête d’un tableau de son contenu
 
 **Partie 2 : quelle différence entre `id` et `name` ? Laquelle servira à PHP ?**
 
-> Réponse :
+> Réponse : id identifie un élément HTML de manière unique dans la page et name donne un nom pour la donnée soumis du formulaire / name pour recuperer les valeurs soumis au formulaire
 
 **Partie 4 : à quelle largeur la navigation se replie-t-elle ? Quelle classe commande ce seuil ?**
 
@@ -61,13 +61,13 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ### Échange n° 1
 
-- **Partie / niveau** :
-- **Essai seul avant le prompt** (durée, résultat) :
-- **Prompt envoyé** :
-- **Réponse retenue** (résumé) :
-- **Réponse rejetée ou modifiée**, avec la raison :
-- **Vérification effectuée** (documentation, test dans le navigateur, validateur) :
-- **Apprentissage** (une phrase, avec vos mots) :
+- **Partie / niveau** : Partie 3, niveau 2
+- **Essai seul avant le prompt** (durée, résultat) : 10mn, recherche des notions sur bootstrap
+- **Prompt envoyé** : quels sont les pré requis à connaitre sur bootstrap
+- **Réponse retenue** (résumé) : Pour utiliser Bootstrap, il faut connaître les bases du HTML, notamment les balises et l'attribut** **`<span>class</span>`, ainsi que quelques notions de CSS comme les marges, les espacements et le responsive design. Il faut également comprendre le système de grille, les classes utilitaires et les composants Bootstrap
+- **Réponse rejetée ou modifiée**, avec la raison : Aucune
+- **Vérification effectuée** (documentation, test dans le navigateur, validateur) : Consultation de la documentation officielle Bootstrap 5.3
+- **Apprentissage** (une phrase, avec vos mots) : bootstrap ne remplace pas le css, il permet de gagner du temps
 
 ### Échange n° 2
 
@@ -86,8 +86,8 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 ## 4. Erreurs et corrections
 
 | Symptôme ou message | Cause trouvée | Correction | Comment l'éviter |
-|---|---|---|---|
-| | | | |
+| -------------------- | -------------- | ---------- | ----------------- |
+|                      |                |            |                   |
 
 ---
 
@@ -100,12 +100,12 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 Pour le défi C (Tailwind), complétez la comparaison :
 
-| Critère | Bootstrap | Tailwind |
-|---|---|---|
-| Nombre de classes sur la page liste | | |
-| Lisibilité du HTML | | |
-| Rapidité pour obtenir un premier résultat | | |
-| Liberté de personnalisation | | |
+| Critère                                    | Bootstrap | Tailwind |
+| ------------------------------------------- | --------- | -------- |
+| Nombre de classes sur la page liste         |           |          |
+| Lisibilité du HTML                         |           |          |
+| Rapidité pour obtenir un premier résultat |           |          |
+| Liberté de personnalisation                |           |          |
 
 ---
 
@@ -113,27 +113,15 @@ Pour le défi C (Tailwind), complétez la comparaison :
 
 **1. Quatre balises sémantiques de structure et leur rôle**
 
-> 
-
 **2. Pourquoi associer `label` et champ avec `for` et `id` ?**
-
-> 
 
 **3. Effet de `col-md-6` à 500 px, puis à 900 px**
 
-> 
-
 **4. Différence entre `container` et `container-fluid`**
-
-> 
 
 **5. Priorité entre `style.css` et Bootstrap pour une même propriété**
 
-> 
-
 **6. Intérêt et coût d'un framework CSS**
-
-> 
 
 ---
 
@@ -147,13 +135,13 @@ Pour le défi C (Tailwind), complétez la comparaison :
 
 ### Niveau perçu après la séance
 
-| Compétence | 1 | 2 | 3 | 4 |
-|---|---|---|---|---|
-| Structure d'une page HTML | ☐ | ☐ | ☐ | ☐ |
-| Formulaire HTML | ☐ | ☐ | ☐ | ☐ |
+| Compétence                          | 1  | 2  | 3  | 4  |
+| ------------------------------------ | -- | -- | -- | -- |
+| Structure d'une page HTML            | ☐ | ☐ | ☐ | ☐ |
+| Formulaire HTML                      | ☐ | ☐ | ☐ | ☐ |
 | CSS (sélecteurs, boîte, priorité) | ☐ | ☐ | ☐ | ☐ |
-| Grille Bootstrap | ☐ | ☐ | ☐ | ☐ |
-| Tests responsive | ☐ | ☐ | ☐ | ☐ |
+| Grille Bootstrap                     | ☐ | ☐ | ☐ | ☐ |
+| Tests responsive                     | ☐ | ☐ | ☐ | ☐ |
 
 ---
 
