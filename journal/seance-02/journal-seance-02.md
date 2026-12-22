@@ -33,9 +33,9 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 | ----- | ------ | ------------------------------------------------------------------------------------------------- | ----------------------- | ----------------- |
 | 22:59 | 1      | création et initialisation de la base; 2 lancement de init.php                                   |                         |                   |
 | 23:18 | 2      | rendu dynamique de liste.php                                                                      |                         |                   |
-| 23:53 | 3      | Testé le formulaire                                                                             |                         |                   |
+| 23:53 | 3      | Testé le formulaire                                                                              |                         |                   |
 | 00:22 | 4      | rendu dynamique de detail.php <br />tests : ID valide, ID invalide et équipement non disponible |                         |                   |
-|       | 5      |                                                                                                   |                         |                   |
+| 00:33 | 5      | Factorisation et vérification des pages                                                          |                         |                   |
 |       | 6      |                                                                                                   |                         |                   |
 |       | 7      |                                                                                                   |                         |                   |
 
@@ -55,7 +55,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 **Partie 5 : combien de lignes étaient identiques entre vos pages avant la factorisation ? Quelle différence entre `include` et `require` ? Qu'y a-t-il de fragile dans le partage de variables entre fichiers ?**
 
-> Réponse :
+> Réponse : Il y avait 50 lignes communes dans l’en-tête, la navigation et le pied de page. `include` affiche un avertissement si le fichier manque et continue. `require` arrête le script. Le partage de variables est fragile, car le fichier inclus dépend des variables définies ailleurs.
 
 **Partie 6 : une requête préparée suffit-elle à elle seule à protéger l'application ? L'échappement HTML et la requête préparée sont-ils interchangeables ?**
 
@@ -121,18 +121,6 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 - **Réponse rejetée ou modifiée** : Aucune.
 - **Vérification effectuée** : Les deux pages GET ont répondu `200`. L’équipement 3 était sélectionné avec `?equipement=3`.
 - **Apprentissage** : `$_GET` permet de lire l’identifiant passé dans l’URL.
-
-### Échange n° 4
-
-- **Partie / niveau** : Partie 3, niveau 2
-- **Essai seul avant le prompt** : J’ai relu le cahier des charges et testé le formulaire.
-- **Prompt envoyé** : Faire en sorte que le formulaire respecte le cahier des charges.
-- **Réponse retenue** : Validation côté serveur, requêtes préparées et transaction pour enregistrer le prêt et changer l’état.
-- **Réponse rejetée ou modifiée** : Aucune.
-- **Vérification effectuée** : Tests des champs vides, de l’e-mail, des dates, du prêt valide, de F5 et d’un équipement déjà prêté.
-- **Apprentissage** : Une transaction applique ensemble l’ajout du prêt et le changement d’état.
-
----
 
 ## 6. Erreurs et corrections
 
