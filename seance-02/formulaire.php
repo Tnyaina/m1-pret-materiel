@@ -83,7 +83,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 ]);
 
                 $pdo->commit();
-                header('Location: liste.php', true, 303);
+                header('Location: detail.php?id=' . (int) $equipementSelectionne, true, 303);
                 exit;
             }
         } catch (PDOException $erreur) {
