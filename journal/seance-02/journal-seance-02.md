@@ -32,7 +32,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 | Heure | Partie | Actions réalisées                                             | Difficulté rencontrée | Solution trouvée |
 | ----- | ------ | --------------------------------------------------------------- | ----------------------- | ----------------- |
 | 22:59 | 1      | création et initialisation de la base; 2 lancement de init.php |                         |                   |
-|       | 2      |                                                                 |                         |                   |
+| 23:18 | 2      | rendu dynamique de liste.php                                    |                         |                   |
 |       | 3      |                                                                 |                         |                   |
 |       | 4      |                                                                 |                         |                   |
 |       | 5      |                                                                 |                         |                   |
@@ -47,7 +47,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 **Partie 2 : quelle différence entre `<?= ... ?>` et `<?php echo ... ?>` ? Pourquoi `(int)` devant `$eq['id']` ?**
 
-> Réponse :
+> Réponse : `<?= ... ?>` est une écriture courte de `<?php echo ... ?>`. `(int)` sert a convertir en entier avant de l’ajouter au lien.
 
 **Partie 3 : que se passe-t-il à l'actualisation (F5) après un enregistrement ? Le résultat serait-il le même sans redirection ?**
 
