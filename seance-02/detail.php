@@ -1,3 +1,32 @@
+<?php
+require __DIR__ . '/inc/db.php';
+
+$pdo = connecter();
+$id = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT);
+$equipement = null;
+$prets = [];
+
+if ($id === false || $id === null || $id < 1) {
+    http_response_code(404);
+} else {
+    $requete = $pdo->prepare('SELECT * FROM equipements WHERE id = ?');
+    $requete->execute([$id]);
+    $equipement = $requete->fetch();
+
+    if ($equipement === false) {
+        http_response_code(404);
+    } else {
+        $requete = $pdo->prepare(
+            'SELECT emprunteur, date_sortie, date_retour_prevue, date_retour_effective
+             FROM prets
+             WHERE equipement_id = ?
+             ORDER BY date_sortie DESC, id DESC'
+        );
+        $requete->execute([$id]);
+        $prets = $requete->fetchAll();
+    }
+}
+?>
 <!doctype html>
 <html lang="fr">
     <head>
@@ -46,36 +75,41 @@
             <a href="liste.php" class="btn btn-outline-secondary mb-3">
                 Retour à la liste
             </a>
-            <div class="card mb-4">
-                <div class="card-body">
 
-                    <h5 class="card-title">
-                        VP-001 - Vidéoprojecteur
-                        <span class="badge text-bg-success">Disponible</span>
-                    </h5>
+            <?php if ($equipement === null || $equipement === false): ?>
+                <div class="alert alert-danger">Équipement introuvable.</div>
+            <?php else: ?>
+                <div class="card mb-4">
+                    <div class="card-body">
+                        <h5 class="card-title">
+                            <?= e($equipement['reference']) ?> - <?= e($equipement['designation']) ?>
+                            <span class="badge text-bg-secondary"><?= e($equipement['etat']) ?></span>
+                        </h5>
 
-                    <p class="card-text">
-                        Salle B12 - Acheté en 2023
-                    </p>
-
-                    <a href="formulaire.php" class="btn btn-primary">
-                        Emprunter
-                    </a>
-
+                        <?php if ($equipement['etat'] === 'Disponible'): ?>
+                            <a href="formulaire.php?equipement=<?= (int) $equipement['id'] ?>"
+                                class="btn btn-primary">Emprunter</a>
+                        <?php endif; ?>
+                    </div>
                 </div>
-            </div>
 
-            <h4>Historique des prêts</h4>
-
-            <ul class="list-group">
-                <li class="list-group-item">
-                    Rakoto - 12/11 → 14/11
-                </li>
-
-                <li class="list-group-item">
-                    Rasoa - 03/11 → 05/11
-                </li>
-            </ul>
+                <h4>Historique des prêts</h4>
+                <?php if (count($prets) === 0): ?>
+                    <p>Aucun prêt enregistré.</p>
+                <?php else: ?>
+                    <ul class="list-group">
+                        <?php foreach ($prets as $pret): ?>
+                            <li class="list-group-item">
+                                <?= e($pret['emprunteur']) ?> — sortie : <?= e($pret['date_sortie']) ?>
+                                — retour prévu : <?= e($pret['date_retour_prevue']) ?>
+                                <?php if ($pret['date_retour_effective'] !== null): ?>
+                                    — retour effectif : <?= e($pret['date_retour_effective']) ?>
+                                <?php endif; ?>
+                            </li>
+                        <?php endforeach; ?>
+                    </ul>
+                <?php endif; ?>
+            <?php endif; ?>
         </main>
 
         <footer class="text-center text-muted py-3 mt-4">

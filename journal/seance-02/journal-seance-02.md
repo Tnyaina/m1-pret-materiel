@@ -29,15 +29,15 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 ## 2. Journal des étapes
 
-| Heure | Partie | Actions réalisées                                             | Difficulté rencontrée | Solution trouvée |
-| ----- | ------ | --------------------------------------------------------------- | ----------------------- | ----------------- |
-| 22:59 | 1      | création et initialisation de la base; 2 lancement de init.php |                         |                   |
-| 23:18 | 2      | rendu dynamique de liste.php                                    |                         |                   |
-| 23:53 | 3      | Testé le formulaire en GET                                     |                         |                   |
-|       | 4      |                                                                 |                         |                   |
-|       | 5      |                                                                 |                         |                   |
-|       | 6      |                                                                 |                         |                   |
-|       | 7      |                                                                 |                         |                   |
+| Heure | Partie | Actions réalisées                                                                               | Difficulté rencontrée | Solution trouvée |
+| ----- | ------ | ------------------------------------------------------------------------------------------------- | ----------------------- | ----------------- |
+| 22:59 | 1      | création et initialisation de la base; 2 lancement de init.php                                   |                         |                   |
+| 23:18 | 2      | rendu dynamique de liste.php                                                                      |                         |                   |
+| 23:53 | 3      | Testé le formulaire                                                                             |                         |                   |
+| 00:22 | 4      | rendu dynamique de detail.php <br />tests : ID valide, ID invalide et équipement non disponible |                         |                   |
+|       | 5      |                                                                                                   |                         |                   |
+|       | 6      |                                                                                                   |                         |                   |
+|       | 7      |                                                                                                   |                         |                   |
 
 ### Questions posées par le TP
 
@@ -51,7 +51,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 **Partie 3 : que se passe-t-il à l'actualisation (F5) après un enregistrement ? Le résultat serait-il le même sans redirection ?**
 
-> Réponse : elle renvoie vers liste.php apres un enregistrement et ne renvoie pas le formulaire / Sans redirection il renvoie e formulaire et enregistre le meme prêt.
+> Réponse : Après une soumission réussie, `formulaire.php` redirige vers `liste.php`. F5 recharge la liste sans renvoyer le formulaire. Sans redirection, le navigateur peut renvoyer le POST et enregistrer le même prêt deux fois.
 
 **Partie 5 : combien de lignes étaient identiques entre vos pages avant la factorisation ? Quelle différence entre `include` et `require` ? Qu'y a-t-il de fragile dans le partage de variables entre fichiers ?**
 
@@ -65,14 +65,14 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 ## 3. Tests du formulaire (partie 3)
 
-| Test                                                                                    | Résultat observé | Conforme au cahier des charges ? |
-| --------------------------------------------------------------------------------------- | ------------------ | -------------------------------- |
-| Formulaire vide                                                                         |                    |                                  |
-| E-mail invalide                                                                         |                    |                                  |
-| Retour antérieur à la sortie                                                          |                    |                                  |
-| Prêt valide : prêt enregistré, état de l'équipement modifié                       |                    |                                  |
-| Actualisation (F5) après enregistrement                                                |                    |                                  |
-| Équipement déjà prêté, valeur du champ modifiée dans les outils de développement |                    |                                  |
+| Test                                                                           | Résultat observé                                                         | Conforme au cahier des charges ? |
+| ------------------------------------------------------------------------------ | -------------------------------------------------------------------------- | -------------------------------- |
+| Formulaire vide                                                                | Les erreurs obligatoires s’affichent                                      | Oui                              |
+| E-mail invalide                                                                | Message affiché et saisie conservée                                      | Oui                              |
+| Retour antérieur à la sortie                                                 | Message affiché et dates conservées                                      | Oui                              |
+| Prêt valide : prêt enregistré, état de l’équipement modifié             | Prêt enregistré et équipement passé à Prêté                         | Oui                              |
+| Actualisation (F5) après enregistrement                                       | Redirection vers la liste ; l’actualisation ne renvoie pas le formulaire. | Oui                              |
+| Équipement déjà prêté, valeur modifiée dans les outils de développement | Prêt refusé avec un message d’erreur                                    | Oui                              |
 
 ---
 
@@ -116,11 +116,21 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 - **Partie / niveau** : Partie 3, niveau 2
 - **Essai seul avant le prompt** : Lecture du cahier des charges.
-- **Prompt envoyé** : Aide-moi à faire la partie 3 petit à petit et à voir le code à chaque étape.
+- **Prompt envoyé** : Aide-moi à comprendre la partie 3 petit à petit et corriger le code à chaque étape.
 - **Réponse retenue** : Charger les équipements disponibles et présélectionner celui indiqué dans l’URL.
 - **Réponse rejetée ou modifiée** : Aucune.
 - **Vérification effectuée** : Les deux pages GET ont répondu `200`. L’équipement 3 était sélectionné avec `?equipement=3`.
 - **Apprentissage** : `$_GET` permet de lire l’identifiant passé dans l’URL.
+
+### Échange n° 4
+
+- **Partie / niveau** : Partie 3, niveau 2
+- **Essai seul avant le prompt** : J’ai relu le cahier des charges et testé le formulaire.
+- **Prompt envoyé** : Faire en sorte que le formulaire respecte le cahier des charges.
+- **Réponse retenue** : Validation côté serveur, requêtes préparées et transaction pour enregistrer le prêt et changer l’état.
+- **Réponse rejetée ou modifiée** : Aucune.
+- **Vérification effectuée** : Tests des champs vides, de l’e-mail, des dates, du prêt valide, de F5 et d’un équipement déjà prêté.
+- **Apprentissage** : Une transaction applique ensemble l’ajout du prêt et le changement d’état.
 
 ---
 
