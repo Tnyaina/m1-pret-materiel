@@ -33,7 +33,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 | ----- | ------ | --------------------------------------------------------------- | ----------------------- | ----------------- |
 | 22:59 | 1      | création et initialisation de la base; 2 lancement de init.php |                         |                   |
 | 23:18 | 2      | rendu dynamique de liste.php                                    |                         |                   |
-|       | 3      |                                                                 |                         |                   |
+| 23:53 | 3      | Testé le formulaire en GET                                     |                         |                   |
 |       | 4      |                                                                 |                         |                   |
 |       | 5      |                                                                 |                         |                   |
 |       | 6      |                                                                 |                         |                   |
@@ -43,7 +43,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 **Partie 1 : quelle différence de comportement entre `php init.php` lancé une première fois et une seconde fois ? Quel rôle joue `PDO::ERRMODE_EXCEPTION` ? Pourquoi le fichier `.sqlite` n'est-il pas versionné ?**
 
-> Réponse : j'ai obtenu 2 fois Base créée : 4 équipements / `PDO::ERRMODE_EXCEPTION` utilise PDO pour lever des exceptions / `.sqlite` n'est pas versionné car il est generé par init.php
+> Réponse : j'ai obtenu 2 fois Base créée : 4 équipements / `PDO::ERRMODE_EXCEPTION` utilise PDO pour lever des exceptions / `.sqlite` n'est pas versionné car il est generé par init.php.
 
 **Partie 2 : quelle différence entre `<?= ... ?>` et `<?php echo ... ?>` ? Pourquoi `(int)` devant `$eq['id']` ?**
 
@@ -51,7 +51,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 **Partie 3 : que se passe-t-il à l'actualisation (F5) après un enregistrement ? Le résultat serait-il le même sans redirection ?**
 
-> Réponse :
+> Réponse : elle renvoie vers liste.php apres un enregistrement et ne renvoie pas le formulaire / Sans redirection il renvoie e formulaire et enregistre le meme prêt.
 
 **Partie 5 : combien de lignes étaient identiques entre vos pages avant la factorisation ? Quelle différence entre `include` et `require` ? Qu'y a-t-il de fragile dans le partage de variables entre fichiers ?**
 
@@ -109,6 +109,18 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 - **Réponse rejetée ou modifiée**, avec la raison : Aucune.
 - **Vérification effectuée** (documentation PHP, test dans le navigateur, relecture du code) : J’ai lancé `php init.php` deux fois. Les deux fois, le script a affiché Base créée : 4 équipements.
 - **Apprentissage** (une phrase, avec vos mots) : PDO permet à PHP de se connecter à des bdd et d’exécuter des requêtes.
+
+---
+
+### Échange n° 2
+
+- **Partie / niveau** : Partie 3, niveau 2
+- **Essai seul avant le prompt** : Lecture du cahier des charges.
+- **Prompt envoyé** : Aide-moi à faire la partie 3 petit à petit et à voir le code à chaque étape.
+- **Réponse retenue** : Charger les équipements disponibles et présélectionner celui indiqué dans l’URL.
+- **Réponse rejetée ou modifiée** : Aucune.
+- **Vérification effectuée** : Les deux pages GET ont répondu `200`. L’équipement 3 était sélectionné avec `?equipement=3`.
+- **Apprentissage** : `$_GET` permet de lire l’identifiant passé dans l’URL.
 
 ---
 

@@ -1,3 +1,12 @@
+<?php
+require __DIR__ . '/inc/db.php';
+
+$pdo = connecter();
+$equipementsDisponibles = $pdo->query(
+    "SELECT id, reference, designation FROM equipements WHERE etat = 'Disponible' ORDER BY reference"
+)->fetchAll();
+$equipementPreselectionne = (int) ($_GET['equipement'] ?? 0);
+?>
 <!doctype html>
 <html lang="fr">
     <head>
@@ -45,7 +54,7 @@
         <main class="container my-4">
             <h2>Nouveau prêt</h2>
 
-            <form action="#" method="post">
+            <form action="formulaire.php" method="post">
 
                 <div class="mb-3">
                     <label for="emprunteur" class="form-label">Nom de
@@ -64,11 +73,14 @@
                     <label for="equipement"
                         class="form-label">Équipement</label>
                     <select class="form-select" id="equipement"
-                        name="equipement">
-                        <option value="VP-001">Vidéo projecteur</option>
-                        <option value="PC-001">Ordinateur portable</option>
-                        <option value="IM-001">Imprimante</option>
-                        <option value="SR-001">Souris sans fil</option>
+                        name="equipement" required>
+                        <option value="">Choisir un équipement</option>
+                        <?php foreach ($equipementsDisponibles as $eq): ?>
+                            <option value="<?= (int) $eq['id'] ?>"
+                                <?= (int) $eq['id'] === $equipementPreselectionne ? 'selected' : '' ?>>
+                                <?= e($eq['reference']) ?> — <?= e($eq['designation']) ?>
+                            </option>
+                        <?php endforeach; ?>
                     </select>
                 </div>
 
