@@ -38,8 +38,8 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 | Heure | Partie | Actions réalisées                                                                                                                     | Difficulté rencontrée | Solution trouvée |
 | ----- | ------ | --------------------------------------------------------------------------------------------------------------------------------------- | ----------------------- | ----------------- |
 | 13:27 | 1      | J’ai observé la méthode, le chemin et les paramètres. J’ai ajouté chemin_courant() et déplacé la connexion PDO dans src/db.php. |                         |                   |
-| 13:43 | 2      | J’ai complété les routes, le routeur et les actions provisoires. J’ai branché le tout dans public/index.php. |                         |                   |
-|       | 3      |                                                                                                                                         |                         |                   |
+| 13:43 | 2      | completion des routes, le routeur et les actions provisoires. branchement  dans public/index.php.                                      |                         |                   |
+| 14:01 | 3      | migration des pages de la seance 02                                                                                                     |                         |                   |
 |       | 4      |                                                                                                                                         |                         |                   |
 |       | 5      |                                                                                                                                         |                         |                   |
 |       | 6      |                                                                                                                                         |                         |                   |
@@ -56,7 +56,7 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 
 **Partie 3 : combien de fichiers PHP sont accessibles directement depuis le navigateur ? Que contenait chaque ancienne page que vous avez désormais écrit une seule fois ?**
 
-> Réponse :
+> Réponse : Un seul fichier PHP est exposé au navigateur : public/index.php. Les anciennes pages répétaient surtout la mise en page commune et les liens de navigation.
 
 **Partie 5 : quelle règle d'architecture déduisez-vous pour les fichiers de configuration, les mots de passe et les bases de données ?**
 
@@ -95,27 +95,13 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ### Échange n° 1
 
-- **Partie / niveau** :
-- **Essai seul avant le prompt (durée, résultat)** :
-- **Prompt envoyé** :
-- **Réponse retenue (résumé)** :
-- **Réponse rejetée ou modifiée, avec la raison** :
-- **Vérification effectuée (documentation, test, relecture du code)** :
-- **Apprentissage (une phrase, avec vos mots)** :
-
-### Échange n° 2
-
-- **Partie / niveau** :
-- **Essai seul avant le prompt (durée, résultat)** :
-- **Prompt envoyé** :
-- **Réponse retenue (résumé)** :
-- **Réponse rejetée ou modifiée, avec la raison** :
-- **Vérification effectuée (documentation, test, relecture du code)** :
-- **Apprentissage (une phrase, avec vos mots)** :
-
-*(Dupliquez le bloc autant de fois que nécessaire.)*
-
----
+- **Partie / niveau** : Partie 3, niveau 2.
+- **Essai seul avant le prompt (durée, résultat)** : Non renseigné.
+- **Prompt envoyé** :  Fais moi le todo etape par etape pour la partie 3.
+- **Réponse retenue (résumé)** : Séparation des actions et des gabarits, liens par routes, validations du prêt, retour d’un prêt et adaptation de init.php.
+- **Réponse rejetée ou modifiée, avec la raison** : Le routeur a été corrigé pour s’arrêter après une erreur 405, afin de ne pas envoyer ensuite une 404.
+- **Vérification effectuée (documentation, test, relecture du code)** : Vérification de la syntaxe PHP, des pages, des erreurs 404 et 405, du formulaire invalide, de l’enregistrement d’un prêt et du retour sur une copie temporaire.
+- **Apprentissage (une phrase, avec vos mots)** : À compléter après relecture personnelle du code.
 
 ## 6. Erreurs et corrections
 
@@ -168,20 +154,20 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 | Compétence                                             | 1  | 2  | 3  | 4  |
 | ------------------------------------------------------- | -- | -- | -- | -- |
-| Lire une requête HTTP (méthode, chemin)               | ☐ | ☐ | ☐ | ☐ |
-| Écrire une expression régulière simple               | ☐ | ☐ | ☐ | ☐ |
-| Organiser du code en plusieurs fichiers                 | ☐ | ☐ | ☐ | ☐ |
-| Utiliser les fonctions de mise en tampon (`ob_start`) | ☐ | ☐ | ☐ | ☐ |
-| Notions de sécurité d'un serveur web                  | ☐ | ☐ | ☐ | ☐ |
+| Lire une requête HTTP (méthode, chemin)               | ☐ | ☐ | ☒ | ☐ |
+| Écrire une expression régulière simple               | ☐ | ☐ | ☒ | ☐ |
+| Organiser du code en plusieurs fichiers                 | ☐ | ☐ | ☒ | ☐ |
+| Utiliser les fonctions de mise en tampon (`ob_start`) | ☐ | ☒ | ☐ | ☐ |
+| Notions de sécurité d'un serveur web                  | ☐ | ☐ | ☒ | ☐ |
 
 ---
 
 ## 10. Liste de contrôle avant rendu
 
-- [ ] `php init.php` recrée la base et `php -S localhost:8000 -t public` démarre l'application
-- [ ] Aucun fichier PHP hors de `public/index.php` n'est accessible directement
-- [ ] Numéro ETU renseigné en tête de journal
-- [ ] Journal placé dans `journal/seance-03/` du dépôt public
+- [X] `php init.php` recrée la base et `php -S localhost:8000 -t public` démarre l'application
+- [X] Aucun fichier PHP hors de `public/index.php` n'est accessible directement
+- [X] Numéro ETU renseigné en tête de journal
+- [X] Journal placé dans `journal/seance-03/` du dépôt public
 - [ ] Captures dans `journal/seance-03/captures/`
-- [ ] Sources placées dans `seance-03/`, commits poussés
+- [X] Sources placées dans `seance-03/`, commits poussés
 - [ ] Tag `seance-03` créé et poussé

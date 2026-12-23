@@ -1,78 +1,34 @@
-<?php
-require __DIR__ . '/inc/db.php';
+<main class="container my-4">
+    <a href="<?= e(url('/equipements')) ?>" class="btn btn-outline-secondary mb-3">Retour à la liste</a>
 
-$pdo = connecter();
-$id = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT);
-$equipement = null;
-$prets = [];
-
-if ($id === false || $id === null || $id < 1) {
-    http_response_code(404);
-} else {
-    $requete = $pdo->prepare('SELECT * FROM equipements WHERE id = ?');
-    $requete->execute([$id]);
-    $equipement = $requete->fetch();
-
-    if ($equipement === false) {
-        http_response_code(404);
-    } else {
-        $requete = $pdo->prepare(
-            'SELECT emprunteur, date_sortie, date_retour_prevue, date_retour_effective
-             FROM prets
-             WHERE equipement_id = ?
-             ORDER BY date_sortie DESC, id DESC'
-        );
-        $requete->execute([$id]);
-        $prets = $requete->fetchAll();
-    }
-}
-?>
-<?php
-$titrePage = 'Détail équipement';
-$pageActive = 'equipements';
-require __DIR__ . '/inc/header.php';
-?>
-
-        <main class="container my-4">
-            <a href="liste.php" class="btn btn-outline-secondary mb-3">
-                Retour à la liste
-            </a>
-
-            <?php if ($equipement === null || $equipement === false): ?>
-                <div class="alert alert-danger">Équipement introuvable.</div>
-            <?php else: ?>
-                <div class="card mb-4">
-                    <div class="card-body">
-                        <h5 class="card-title">
-                            <?= e($equipement['reference']) ?> - <?= e($equipement['designation']) ?>
-                            <span class="badge text-bg-secondary"><?= e($equipement['etat']) ?></span>
-                        </h5>
-
-                        <?php if ($equipement['etat'] === 'Disponible'): ?>
-                            <a href="formulaire.php?equipement=<?= (int) $equipement['id'] ?>"
-                                class="btn btn-primary">Emprunter</a>
-                        <?php endif; ?>
-                    </div>
-                </div>
-
-                <h4>Historique des prêts</h4>
-                <?php if (count($prets) === 0): ?>
-                    <p>Aucun prêt enregistré.</p>
-                <?php else: ?>
-                    <ul class="list-group">
-                        <?php foreach ($prets as $pret): ?>
-                            <li class="list-group-item">
-                                <?= e($pret['emprunteur']) ?> — sortie : <?= e($pret['date_sortie']) ?>
-                                — retour prévu : <?= e($pret['date_retour_prevue']) ?>
-                                <?php if ($pret['date_retour_effective'] !== null): ?>
-                                    — retour effectif : <?= e($pret['date_retour_effective']) ?>
-                                <?php endif; ?>
-                            </li>
-                        <?php endforeach; ?>
-                    </ul>
-                <?php endif; ?>
+    <div class="card mb-4">
+        <div class="card-body">
+            <h1 class="h4"><?= e($equipement['reference']) ?> - <?= e($equipement['designation']) ?></h1>
+            <span class="badge <?= e(classe_etat($equipement['etat'])) ?>"><?= e($equipement['etat']) ?></span>
+            <?php if ($equipement['etat'] === 'Disponible'): ?>
+                <a href="<?= e(url('/prets/nouveau', ['equipement' => (int) $equipement['id']])) ?>" class="btn btn-primary">Emprunter</a>
             <?php endif; ?>
-        </main>
+        </div>
+    </div>
 
-        <?php require __DIR__ . '/inc/footer.php'; ?>
-
+    <h2 class="h4">Historique des prêts</h2>
+    <?php if (!$prets): ?>
+        <p>Aucun prêt enregistré.</p>
+    <?php else: ?>
+        <ul class="list-group">
+            <?php foreach ($prets as $pret): ?>
+                <li class="list-group-item">
+                    <?= e($pret['emprunteur']) ?> - sortie : <?= e($pret['date_sortie']) ?>
+                    - retour prévu : <?= e($pret['date_retour_prevue']) ?>
+                    <?php if ($pret['date_retour_effective'] !== null): ?>
+                        - retour effectif : <?= e($pret['date_retour_effective']) ?>
+                    <?php else: ?>
+                        <form action="<?= e(url('/prets/' . (int) $pret['id'] . '/retour')) ?>" method="post" class="d-inline">
+                            <button type="submit" class="btn btn-sm btn-outline-success">Enregistrer le retour</button>
+                        </form>
+                    <?php endif; ?>
+                </li>
+            <?php endforeach; ?>
+        </ul>
+    <?php endif; ?>
+</main>
