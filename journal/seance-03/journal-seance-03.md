@@ -8,7 +8,7 @@
 | **Durée réelle**             | 2h23                                                                                      |
 | **Dépôt public**             | [https://github.com/Tnyaina/m1-pret-materiel](https://github.com/Tnyaina/m1-pret-materiel) |
 | **Chemin de ce journal**       | `journal/seance-03/journal-seance-03.md`                                                |
-| **Dernier commit**             |                                                                                           |
+| **Dernier commit**             | `54dc7c9` — Séance 3 : partie 6, défi A                                               |
 | **Système et version de PHP** | macOS 27.2.1 et PHP 8.5.1                                                                 |
 
 ---
