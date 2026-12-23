@@ -35,24 +35,24 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 
 ## 2. Journal des étapes
 
-| Heure | Partie | Actions réalisées                                                                      | Difficulté rencontrée | Solution trouvée |
-| ----- | ------ | ---------------------------------------------------------------------------------------- | ----------------------- | ----------------- |
+| Heure | Partie | Actions réalisées                                                                                                                     | Difficulté rencontrée | Solution trouvée |
+| ----- | ------ | --------------------------------------------------------------------------------------------------------------------------------------- | ----------------------- | ----------------- |
 | 13:27 | 1      | J’ai observé la méthode, le chemin et les paramètres. J’ai ajouté chemin_courant() et déplacé la connexion PDO dans src/db.php. |                         |                   |
-|       | 2      |                                                                                          |                         |                   |
-|       | 3      |                                                                                          |                         |                   |
-|       | 4      |                                                                                          |                         |                   |
-|       | 5      |                                                                                          |                         |                   |
-|       | 6      |                                                                                          |                         |                   |
+| 13:43 | 2      | J’ai complété les routes, le routeur et les actions provisoires. J’ai branché le tout dans public/index.php. |                         |                   |
+|       | 3      |                                                                                                                                         |                         |                   |
+|       | 4      |                                                                                                                                         |                         |                   |
+|       | 5      |                                                                                                                                         |                         |                   |
+|       | 6      |                                                                                                                                         |                         |                   |
 
 ### Questions posées par le TP
 
 **Partie 1 : quelle différence de comportement entre `/equipements` et `/equipements/` avant et après `rtrim` ? Pourquoi `public/` est-il passé en racine du serveur plutôt que `seance-03/` ?**
 
-> Réponse : Avant rtrim, /equipements et /equipements/ sont deux chemins différents. Après rtrim, ils donnent /equipements. Le serveur utilise public/ comme racine pour que les requêtes passent par public/index.php. 
+> Réponse : Avant rtrim, /equipements et /equipements/ sont deux chemins différents. Après rtrim, ils donnent /equipements. Le serveur utilise public/ comme racine pour que les requêtes passent par public/index.php.
 
 **Partie 2 : que signifie l'opérateur `...` dans `$action(...)` ? Pourquoi distinguer 404 et 405 ? Quel est l'intérêt de convertir les paramètres en entiers à cet endroit ?**
 
-> Réponse :
+> Réponse : ... transmet les valeurs d’un tableau comme arguments séparés. 404 signifie que le chemin n’existe pas. 405 signifie que le chemin existe, mais que la méthode n’est pas acceptée. intval convertit le paramètre en nombre entier.
 
 **Partie 3 : combien de fichiers PHP sont accessibles directement depuis le navigateur ? Que contenait chaque ancienne page que vous avez désormais écrit une seule fois ?**
 
