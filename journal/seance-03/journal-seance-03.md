@@ -40,7 +40,7 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 | 13:27 | 1      | J’ai observé la méthode, le chemin et les paramètres. J’ai ajouté chemin_courant() et déplacé la connexion PDO dans src/db.php. |                         |                   |
 | 13:43 | 2      | completion des routes, le routeur et les actions provisoires. branchement  dans public/index.php.                                      |                         |                   |
 | 14:01 | 3      | migration des pages de la seance 02                                                                                                     |                         |                   |
-|       | 4      |                                                                                                                                         |                         |                   |
+| 14:47 | 4      | test route                                                                                                                             |                         |                   |
 |       | 5      |                                                                                                                                         |                         |                   |
 |       | 6      |                                                                                                                                         |                         |                   |
 
@@ -68,15 +68,15 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 
 | Test                                          | Résultat observé | Conforme à l'attendu ? |
 | --------------------------------------------- | ------------------ | ----------------------- |
-| `GET /`                                     |                    |                         |
-| `GET /equipements/`                         |                    |                         |
-| `GET /equipements/3?q=x`                    |                    |                         |
-| `GET /equipements/999`                      |                    |                         |
-| `GET /equipements/abc`                      |                    |                         |
-| `POST /equipements`                         |                    |                         |
-| `GET /prets/3/retour`                       |                    |                         |
-| `POST /prets/3/retour` (prêt déjà rendu) |                    |                         |
-| `GET /index.php`                            |                    |                         |
+| `GET /`                                     | 200                | Oui                     |
+| `GET /equipements/`                         | 200                | Oui                     |
+| `GET /equipements/3?q=x`                    | 200                | Oui                     |
+| `GET /equipements/999`                      | 404                | Oui                     |
+| `GET /equipements/abc`                      | 404                | Oui                     |
+| `POST /equipements`                         | 405                | Oui                     |
+| `GET /prets/3/retour`                       | 405                | Oui                     |
+| `POST /prets/3/retour` (prêt déjà rendu) | 404                | Oui                     |
+| `GET /index.php`                            | 404                | Oui                     |
 
 ---
 
